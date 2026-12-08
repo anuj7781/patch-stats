@@ -99,7 +99,7 @@ def authors_in_mbox(raw):
             continue
         msg = email.message_from_bytes(chunk.split(b"\n", 1)[1] if chunk.startswith(b"mboxrd") or True else chunk, policy=email.policy.default)
         subj = re.sub(r"\s+", " ", str(msg.get("Subject", "")))
-        if re.search(r"\[[^\]]*\b0+/\d+\]", subj) or "PATCH" not in subj.upper():
+        if re.search(r"\[[^\]]*\b0+/\d+\]", subj):
             continue
         body = msg.get_body(preferencelist=("plain",))
         text = body.get_content() if body else ""
